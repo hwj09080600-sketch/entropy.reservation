@@ -1,275 +1,131 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ENTROPY · 과학 동아리 체험 예약</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTROPY · 부스 입장</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:white;color:#10274b;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
-main{width:min(880px,90%);margin:auto}
-header,.row,aside{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header{height:70px;border-bottom:1px solid #edf0f5}
-header b{display:flex;align-items:center;gap:9px;letter-spacing:1.8px}
-button{font:inherit;font-weight:600;color:inherit;background:#eff3f8;border:0;border-radius:40px;padding:12px 20px;cursor:pointer;transition:background .18s,color .18s}
-button:disabled{cursor:default}
-button:focus-visible{outline:3px solid #528de0;outline-offset:3px}
-#mine{font-size:13px}
-section{text-align:center;padding:46px 0 43px}
-em{font:600 11px system-ui;letter-spacing:3px;color:#51698a}
-h1{font-size:clamp(44px,7vw,68px);letter-spacing:-.055em;margin:8px 0 12px;line-height:1.12}
-p,small,footer{color:#586980;line-height:1.6}
-section p{margin:0;font-size:16px}
-h2{font-size:21px;letter-spacing:-.06em;margin:0}
-nav{display:flex;border-radius:40px;padding:4px;background:#f0f3f7}
-nav button{background:transparent;color:#5e7089;padding:9px 23px;font-size:14px}
-nav button[aria-pressed=true]{color:#132b50;background:white;box-shadow:0 2px 6px #122b5120}
-#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
-#grid button{background:white;border:1px solid #dae1ec;border-radius:18px;font-size:23px;letter-spacing:-.5px;padding:21px 0;font-variant-numeric:tabular-nums}
-span{display:block;font-size:13px;font-weight:500;color:#506987;margin-top:6px}
-.low{color:#a34715}
-#grid button:disabled{background:#f6f7f9;border-color:transparent;color:#798597}
-#grid button.sold:disabled{background:#e4e7eb;border-color:#d9dde3;color:#56616f;cursor:not-allowed;opacity:1}.sold .full{color:#515c6a}
-#grid button[aria-pressed=true],.primary{background:#10294f;border-color:#10294f;color:white}
-#grid button[aria-pressed=true] span{color:white}
-@media(hover:hover){button:enabled:hover{background:#dfe8f4}#grid button[aria-pressed=false]:enabled:hover{background:#f4f8ff;border-color:#819abb}.primary:enabled:hover{background:#254777}}
-aside{padding:19px 24px;border-radius:20px;background:#f3f6fa}
-aside small{display:block;margin-bottom:4px}
-.primary{padding:15px 30px}
-.primary:disabled{background:#d6dee9;color:#4b5b73}
-footer{text-align:center;font-size:13px;padding:18px 0 28px}
-dialog{border:0;border-radius:24px;padding:28px;width:min(390px,92%);color:inherit;box-shadow:0 18px 80px #10294f25}
-dialog::backdrop{background:#081b394d;backdrop-filter:blur(5px)}
-dialog p{white-space:pre-line;margin:18px 0 24px}
-dialog button{flex:1;padding:14px 6px!important}
-@media(max-width:650px){
-header{height:60px;font-size:13px}#mine{padding:10px 14px}section{padding:32px 0}section p{font-size:14px}
-h2{font-size:18px}nav button{padding:9px 16px}
-#grid{grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0 16px}
-#grid button{padding:13px 0;font-size:21px;border-radius:15px}
-aside{position:sticky;bottom:8px;padding:14px;box-shadow:0 4px 22px #10294f12;font-size:14px}
-.primary{padding:14px 18px}footer{font-size:12px}span{margin-top:3px}}
-
-main{width:min(940px,91%)}
-header{border:0}
-section{position:relative;text-align:left;overflow:hidden;padding:48px 6%;border-radius:30px;background:linear-gradient(115deg,#f6f8fc,#e5edf9);isolation:isolate}
-section svg{position:absolute;right:0;top:0;width:45%;height:100%;z-index:-1}
-h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.065em;margin:12px 0 17px}
-section p{font-weight:500;color:#374e70;letter-spacing:-.04em}
-section+.row{margin-top:32px}
-#grid button{position:relative;border-radius:16px;letter-spacing:-.03em}
-#grid button[aria-pressed=true]:after{content:'✓';position:absolute;right:12px;top:10px;font-size:15px}
-aside{background:white;border-top:1px solid #e2e7ee;border-radius:0;padding:20px 0}
-footer{padding-top:0}
-#mine{background:#f2f5fa}
-@media(max-width:650px){
-section{padding:28px 5%;border-radius:21px}
-section svg{right:-14%;width:50%}
-em{font-size:9px;letter-spacing:1.6px}
-section p{font-size:13px}
-section+.row{margin-top:22px}
-aside{bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 16px #ffffffea}
-footer{font-size:11px}
-}
-label{display:block;margin:14px 0;font-weight:600}input{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #c3cddd;border-radius:12px;font:inherit;font-size:16px;color:inherit}#msg{color:#a33124;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #e4eaf2;overflow-wrap:anywhere}dialog:has(table){width:min(540px,95%)}#admin{background:none;font-size:13px;color:#576781}footer{margin-top:10px}dialog{max-height:90dvh}#book{white-space:nowrap}
-label small{display:block;font-weight:400;margin:5px 0}
-[hidden]{display:none!important}
-#desk{width:min(860px,92%);margin:auto;padding-bottom:60px;font-variant-numeric:tabular-nums}
-#desk header{border-bottom:1px solid #dae2ed;font-size:14px}
-#desk button{font-size:14px;padding:11px 16px}
-#desk h1{font-size:34px;margin:34px 0 18px}
-#login{max-width:390px;margin:10vh auto}
-#login button{width:100%;margin-top:10px}
-#loginError{color:#a42b34}
-.metrics{display:flex;gap:32px;color:#56677e;align-items:center}
-.metrics strong{margin-left:6px;color:#10294f;font-size:20px}
-.tools{display:flex;align-items:center;gap:12px;margin:28px 0 10px}
-#stamp{margin-left:auto;color:#53667e;font-size:13px}
-#roster h3{font-size:18px;margin:28px 0 12px}
-#roster details{border:1px solid #dbe3ee;margin-bottom:12px;border-radius:15px;overflow:hidden}
-#roster summary{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;font-size:18px;list-style:none;font-weight:650}
-#roster summary::-webkit-details-marker{display:none}
-#roster summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}
-#roster details[open] summary:after{transform:rotate(225deg);margin:5px 0 0}
-#roster details[open] summary{background:#142e52;color:white}
-#roster summary small{margin-left:auto;color:inherit;font-size:14px;font-weight:500}
-#roster .empty{color:#617189;background:#f7f9fc}
-#roster td,#roster th{padding:13px 22px;width:33.33%;font-size:15px}
-#roster th{background:#f1f5fa;font-size:13px;color:#4c607b}
-#roster tr:last-child td{border:0}
-#roster p{padding:0 22px}
-@media(max-width:600px){
-#desk h1{font-size:28px;margin:24px 0 18px}
-.metrics{justify-content:space-between;gap:4px;font-size:13px}
-.metrics strong{display:block;margin:4px 0}
-.tools{flex-wrap:wrap;justify-content:space-between;margin-top:20px}
-#desk button{padding:10px 12px}
-#stamp{order:3;width:100%}
-#roster h3{margin-top:18px}
-#roster summary{padding:16px 14px;gap:10px;font-size:16px}
-#roster td,#roster th{padding:12px 14px}
-}
-
-.bookingActions{display:flex;align-items:center;gap:10px}
-#cancelBooking{border:1px solid #e6bfc3;background:white;color:#a52a37;padding:14px 22px;white-space:nowrap}
-#cancelBooking:hover{background:#fff2f3}
-@media(max-width:600px){
-aside:has(#cancelBooking:not([hidden])){flex-wrap:wrap}
-.bookingActions:has(#cancelBooking:not([hidden])){width:100%}
-.bookingActions button{flex:1;padding-inline:8px!important}
-}
-</style><main>
-<header><b><svg width="30" height="30" viewBox="-16 -16 32 32" stroke="#10294f" fill="none"><ellipse id="orbit" rx="15" ry="6"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(120)"/><circle r="2" fill="#10294f"/></svg>ENTROPY</b><button id="mine">내 예약 확인</button></header>
-<section><svg aria-hidden="true" viewBox="0 0 420 230" fill="none" stroke="#163c74" stroke-width="1.1"><ellipse cx="210" cy="115" rx="143" ry="36" transform="rotate(-39 210 115)" opacity="0.32"/><ellipse cx="210" cy="115" rx="143" ry="36.72" transform="rotate(-37.5 210 115)" opacity="0.334"/><ellipse cx="210" cy="115" rx="143" ry="37.44" transform="rotate(-36 210 115)" opacity="0.34800000000000003"/><ellipse cx="210" cy="115" rx="143" ry="38.16" transform="rotate(-34.5 210 115)" opacity="0.362"/><ellipse cx="210" cy="115" rx="143" ry="38.88" transform="rotate(-33 210 115)" opacity="0.376"/><ellipse cx="210" cy="115" rx="143" ry="39.6" transform="rotate(-31.5 210 115)" opacity="0.39"/><ellipse cx="210" cy="115" rx="143" ry="40.32" transform="rotate(-30 210 115)" opacity="0.404"/><ellipse cx="210" cy="115" rx="143" ry="41.04" transform="rotate(-28.5 210 115)" opacity="0.41800000000000004"/><ellipse cx="210" cy="115" rx="143" ry="41.76" transform="rotate(-27 210 115)" opacity="0.432"/><ellipse cx="210" cy="115" rx="143" ry="42.48" transform="rotate(-25.5 210 115)" opacity="0.446"/><ellipse cx="210" cy="115" rx="143" ry="43.2" transform="rotate(-24 210 115)" opacity="0.46"/><ellipse cx="210" cy="115" rx="143" ry="43.92" transform="rotate(-22.5 210 115)" opacity="0.474"/><ellipse cx="210" cy="115" rx="143" ry="44.64" transform="rotate(-21 210 115)" opacity="0.488"/><ellipse cx="210" cy="115" rx="143" ry="45.36" transform="rotate(-19.5 210 115)" opacity="0.502"/><ellipse cx="210" cy="115" rx="143" ry="46.08" transform="rotate(-18 210 115)" opacity="0.516"/><ellipse cx="210" cy="115" rx="143" ry="46.8" transform="rotate(-16.5 210 115)" opacity="0.53"/><ellipse cx="210" cy="115" rx="143" ry="47.519999999999996" transform="rotate(-15 210 115)" opacity="0.544"/><ellipse cx="210" cy="115" rx="143" ry="48.24" transform="rotate(-13.5 210 115)" opacity="0.558"/><ellipse cx="210" cy="115" rx="143" ry="48.96" transform="rotate(-12 210 115)" opacity="0.5720000000000001"/><ellipse cx="210" cy="115" rx="143" ry="49.68" transform="rotate(-10.5 210 115)" opacity="0.5860000000000001"/><ellipse cx="210" cy="115" rx="143" ry="50.4" transform="rotate(-9 210 115)" opacity="0.6000000000000001"/><ellipse cx="210" cy="115" rx="143" ry="51.12" transform="rotate(-7.5 210 115)" opacity="0.614"/><ellipse cx="210" cy="115" rx="143" ry="51.84" transform="rotate(-6 210 115)" opacity="0.628"/><ellipse cx="210" cy="115" rx="143" ry="52.56" transform="rotate(-4.5 210 115)" opacity="0.642"/><ellipse cx="210" cy="115" rx="143" ry="53.28" transform="rotate(-3 210 115)" opacity="0.656"/><ellipse cx="210" cy="115" rx="143" ry="54" transform="rotate(-1.5 210 115)" opacity="0.67"/><ellipse cx="210" cy="115" rx="143" ry="54.72" transform="rotate(0 210 115)" opacity="0.6839999999999999"/><ellipse cx="210" cy="115" rx="143" ry="55.44" transform="rotate(1.5 210 115)" opacity="0.698"/><ellipse cx="210" cy="115" rx="143" ry="56.16" transform="rotate(3 210 115)" opacity="0.712"/><ellipse cx="210" cy="115" rx="143" ry="56.879999999999995" transform="rotate(4.5 210 115)" opacity="0.726"/><ellipse cx="210" cy="115" rx="143" ry="57.599999999999994" transform="rotate(6 210 115)" opacity="0.74"/><ellipse cx="210" cy="115" rx="143" ry="58.32" transform="rotate(7.5 210 115)" opacity="0.754"/><ellipse cx="210" cy="115" rx="143" ry="59.04" transform="rotate(9 210 115)" opacity="0.768"/><ellipse cx="210" cy="115" rx="143" ry="59.76" transform="rotate(10.5 210 115)" opacity="0.782"/><ellipse cx="210" cy="115" rx="143" ry="60.480000000000004" transform="rotate(12 210 115)" opacity="0.796"/><ellipse cx="210" cy="115" rx="143" ry="61.2" transform="rotate(13.5 210 115)" opacity="0.81"/><ellipse cx="210" cy="115" rx="143" ry="61.92" transform="rotate(15 210 115)" opacity="0.8240000000000001"/><ellipse cx="210" cy="115" rx="143" ry="62.64" transform="rotate(16.5 210 115)" opacity="0.8380000000000001"/><ellipse cx="210" cy="115" rx="143" ry="63.36" transform="rotate(18 210 115)" opacity="0.8520000000000001"/><ellipse cx="210" cy="115" rx="143" ry="64.08" transform="rotate(19.5 210 115)" opacity="0.8660000000000001"/><circle cx="350" cy="85" r="7" fill="#163460"/><circle cx="92" cy="198" r="5" fill="#163460"/></svg><em>ENTROPY SCIENCE CLUB</em><h1>부스 체험 예약</h1></section>
-<div class="row"><h2>시간 선택</h2></div>
-<div id="grid"></div>
-<aside class="row"><div aria-live="polite"><small>체험 1인</small><b id="chosen"></b></div><div class="bookingActions"><button class="primary" id="book">예약하기</button><button type="button" id="cancelBooking" hidden>예약 취소</button></div></aside>
-<footer><div id="status" role="status"></div><button id="admin">관리자 로그인</button></footer></main>
-<dialog aria-labelledby="title"><form id="form"><h2 id="title"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="msg"></p><div class="row"><button id="close" type="button">닫기</button><button id="action" class="primary" type="submit"></button></div></form></dialog>
-<div id="desk" hidden>
-<header><b>ENTROPY</b><button id="exitDesk">예약 화면으로</button></header>
-<form id="login"><h1>관리자 로그인</h1><label>이메일<input id="email" type="email" autocomplete="username" required></label><label>비밀번호<input type="password" id="pw" autocomplete="current-password" required></label><p role="alert" id="loginError"></p><button class="primary" id="enter">로그인</button></form>
-<div id="dashboard" hidden><h1 tabindex="-1" id="deskTitle">예약 관리</h1>
-<div class="metrics"><div>전체 예약<strong id="total"></strong></div><div>현재 시간표 잔여<strong id="left"></strong></div><div>마감 회차<strong id="full"></strong></div></div>
-<div class="tools"><output id="stamp"></output><button id="reload">새로고침</button></div>
-<div id="roster"></div></div></div>
-<script>
-// Supabase 연결 설정 (공개 키만 사용)
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#11284c;font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+[hidden]{display:none!important}header{display:flex;align-items:center;justify-content:space-between;width:min(1120px,90%);margin:auto;height:84px}
+.brand{display:flex;align-items:center;gap:10px;font:bold 17px Arial;letter-spacing:2px}
+button,input{font:inherit;border:0;border-radius:14px;color:inherit}button{cursor:pointer;background:#e7edf6;padding:11px 19px;font-size:14px;font-weight:650}button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:3px solid #769fee;outline-offset:3px}
+main{width:min(960px,90%);margin:clamp(24px,8vh,110px) auto 40px}
+#gate{display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:white;border-radius:30px;box-shadow:0 18px 70px #1838670d}
+.intro{background:linear-gradient(145deg,#182f59,#0c2042);color:white;position:relative;overflow:hidden;padding:50px 40px;isolation:isolate}
+.intro svg{position:absolute;width:125%;left:-10%;bottom:-22%;z-index:-1}
+small{font:bold 11px Arial;letter-spacing:2.5px;color:#a8caff}h1{font-size:clamp(32px,4vw,48px);line-height:1.2;letter-spacing:-.065em;margin:16px 0}
+p{margin:10px 0;color:#5a6b83;font-size:15px}.intro p{color:#d6e3f6}
+form{padding:48px clamp(24px,5vw,64px)}
+label{display:block;font-weight:650;margin-bottom:22px}
+input{display:block;width:100%;background:#f5f7fb;border:1px solid #dce3ed;padding:16px;margin-top:9px;font-size:19px;letter-spacing:0}
+input::placeholder{color:#79879d;font-size:16px;font-weight:400}
+.primary{background:#142f5a;color:white;width:100%;font-size:17px;padding:17px}.primary:hover{background:#22477c}
+.note{text-align:center;font-size:13px;margin:16px 0 0}
+#result{align-self:center;padding:36px;text-align:center}
+#mark{display:grid;place-items:center;margin:auto;width:78px;height:78px;border-radius:50%;font:bold 38px Arial;background:#ddf7ee;color:#07664e}
+#result[data-kind=duplicate] #mark,#result[data-kind=error] #mark{background:#ffebe9;color:#ae2924}
+h2{font-size:29px;letter-spacing:-.055em;margin:20px 0 8px}
+#next{margin-top:24px}
+#login,#desk{max-width:760px;margin:auto;background:white;border-radius:24px}
+#login{max-width:460px}#login h1,#desk h1{font-size:30px;margin:0 0 24px}
+#desk{padding:32px}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#desk h1{margin:0}#count{font-size:17px;color:#4f6890}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:14px 10px;border-bottom:1px solid #e7ecf3;overflow-wrap:anywhere}th{font-size:14px;color:#50617a;background:#f3f6fb}th:first-child{width:25%}td:first-child{color:#677891}
+#loginError{color:#a22b23}
+@media(max-width:710px){header{height:68px}.brand{font-size:14px}main{margin-top:14px}#gate{grid-template-columns:1fr;border-radius:23px}.intro{padding:28px 24px}.intro svg{width:64%;left:57%;bottom:-34%;opacity:.5}.intro h1{margin:10px 0}.intro p{margin:0;font-size:14px}form{padding:28px 22px}#desk{padding:22px 14px}#desk h1{font-size:22px}#count{font-size:14px}button{padding:10px 14px}#result{padding:36px 22px}}
+</style></head>
+<body><header><div class="brand"><svg width="29" height="29" viewBox="-16 -16 32 32" stroke="currentColor" fill="none" aria-hidden="true"><ellipse id="orbit" rx="15" ry="6"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(120)"/><circle r="2" fill="currentColor"/></svg>ENTROPY</div><button id="switch">관리자</button></header>
+<main>
+<div id="gate"><div class="intro"><small>SCIENCE CLUB</small><h1>부스 입장</h1><p>한 사람당 한 번만 입장할 수 있어요.</p>
+<svg id="art" viewBox="-160 -160 320 320" fill="none" stroke="#a3ccff" stroke-width=".65" aria-hidden="true"></svg></div>
+<form id="entry" autocomplete="off">
+<label>학번<input id="sid" inputmode="numeric" pattern="[12](0[1-9]|1[0-2])(0[1-9]|[12][0-9]|30)" title="1·2학년, 01~12반, 01~30번의 학번 5자리" placeholder="학번 5자리" required></label>
+<label>이름<input id="nm" pattern="[가-힣]{1,40}" title="띄어쓰기 없이 한글로 입력해 주세요" placeholder="한글 이름" required></label>
+<button id="submit" class="primary">입장 등록</button>
+<p class="note">중복 입장 확인을 위해 학번과 이름을 저장합니다.</p></form>
+<div id="result" role="status" hidden><div id="mark" aria-hidden="true"></div><h2 id="message"></h2><p id="detail"></p><button id="next" class="primary">다음 학생 등록</button></div></div>
+<form id="login" hidden><h1>관리자 로그인</h1><label>이메일<input id="email" type="email" autocomplete="username" required></label><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><p id="loginError" role="alert"></p><button class="primary" id="signin">로그인</button></form>
+<div id="desk" hidden><div class="bar"><h1>입장 명단 <span id="count"></span></h1><button id="reload">새로고침</button></div><p id="stamp" role="status"></p>
+<table><thead><tr><th>순번</th><th>학번</th><th>이름</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main><script>
 const URL_BASE='https://apwezqpwuicitadpxbwr.supabase.co', KEY='sb_publishable_2L9rErfW0tU0e3uwYwy7Gg_4nhZ3TyE';
-const $=s=>document.querySelector(s), modal=$('dialog');
-
-const capacity=16, starts=[570,600,630,660,690,810,840,870],ready=URL_BASE.startsWith('https://')&&KEY.startsWith('sb_publishable_');
-let selected=null, ticket=null, counts={}, online=false, generation=0, busy=false;
-const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
-const range=n=>time(n)+' – '+time(n+15);
-function draw(){
- const focus=[...$('#grid').children].indexOf(document.activeElement);
- $('#grid').replaceChildren();
- for(let i=0;i<starts.length;i++){
- const n=starts[i],left=Math.max(0,capacity-(counts[n]||0)),b=document.createElement('button');
- if(!left&&selected===n)selected=null;
- b.innerHTML=time(n)+'<span class="'+(!left?'full':left===1?'low':'')+'">'+(!online?'접수 대기':!left?'대기 마감':ticket===n?'내 예약':left+'자리 남음')+'</span>';
- b.className=online&&!left?"sold":"";
- b.disabled=!online||!left||!!ticket;b.setAttribute('aria-pressed',selected===n);
- b.onclick=()=>{selected=selected===n?null:n;draw()};$('#grid').append(b)
- }
- if(focus>=0)$('#grid').children[focus].focus({preventScroll:true});
- $('#chosen').textContent=!online?'접수 준비 중':ticket?range(ticket)+' 예약됨':selected?range(selected):'시간을 선택해 주세요';
- $('#cancelBooking').hidden=!online||!ticket;
- $('#book').disabled=!online||(!selected&&!ticket);$('#book').textContent=ticket?'내 예약 확인':'예약하기';
- $('#mine').disabled=!online;$('#admin').disabled=!ready
-}
+const $=s=>document.getElementById(s)
+$('art').innerHTML=Array.from({length:46},(_,i)=>'<ellipse rx="146" ry="'+(47+i*.8)+'" transform="rotate('+(i*2-66)+')" opacity="'+(.22+i*.012)+'"/>').join('')
+let token='',epoch=0,loading=false
 async function post(path,data,jwt){
- const r=await fetch(URL_BASE+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
- if(!r.ok)throw Error('request');return r.json()
+ const r=await fetch(URL_BASE+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)})
+ if(!r.ok)throw Error(r.status)
+ return r.json()
 }
-const rpc=(op,data={},jwt)=>post('/rest/v1/rpc/entropy',{op,...data},jwt);
-function token(){
- let key='entropy-ticket-v1';if(!localStorage.getItem(key))localStorage.setItem(key,crypto.randomUUID());return localStorage.getItem(key)
+const rpc=(data,jwt)=>post('/rest/v1/rpc/entropy_entry',data,jwt)
+function resetEntry(){
+ $('entry').reset();$('entry').hidden=false;$('result').hidden=true
+}
+function show(kind){
+ const [mark,msg,detail]={
+ ok:['✓','입장 등록 완료','입장하셔도 됩니다.'],
+ duplicate:['×','입장 불가','이미 입장한 학번입니다. 운영진에게 문의해 주세요.'],
+ error:['!','등록 확인 필요','연결 상태를 확인하고 관리자 명단에서 등록 여부를 확인해 주세요.']
+ }[kind]
+ $('entry').reset();$('entry').hidden=true;$('result').dataset.kind=kind
+ $('mark').textContent=mark;$('message').textContent=msg;$('detail').textContent=detail
+ $('result').hidden=false;$('next').focus()
+}
+$('entry').onsubmit=async e=>{
+ e.preventDefault();if($('submit').disabled)return
+ const v=epoch
+ $('submit').disabled=true;$('submit').textContent='확인 중…'
+ try{
+ const result=await rpc({op:'enter',sid:$('sid').value,nm:$('nm').value})
+ if(v===epoch)show(['ok','duplicate'].includes(result)?result:'error')
+ }catch{if(v===epoch)show('error')}
+ finally{$('submit').disabled=false;$('submit').textContent='입장 등록'}
+}
+$('next').onclick=()=>{resetEntry();$('sid').focus()}
+function render(list){
+ $('rows').replaceChildren()
+ list.forEach(([sid,name],i)=>{
+ const tr=$('rows').insertRow()
+ for(const value of [i+1,sid,name])tr.insertCell().textContent=value
+ })
+ $('count').textContent=list.length+'명'
+ $('stamp').textContent=list.length?'먼저 입장한 순서 · '+new Date().toLocaleTimeString('ko-KR')+' 기준':'아직 입장한 학생이 없습니다.'
 }
 async function refresh(){
- const g=++generation;
+ if(!token||loading||document.hidden)return
+ const v=epoch;loading=true;$('reload').disabled=true
+ try{const list=await rpc({op:'list'},token);if(v===epoch)render(list)}
+ catch{if(v===epoch){$('rows').replaceChildren();$('count').textContent='';$('stamp').textContent='명단을 불러오지 못했습니다. 다시 로그인해 주세요.'}}
+ finally{if(v===epoch){loading=false;$('reload').disabled=false}}
+}
+$('reload').onclick=refresh
+$('login').onsubmit=async e=>{
+ e.preventDefault();if($('signin').disabled)return
+ const v=epoch;$('signin').disabled=true;$('loginError').textContent=''
  try{
- if(!ready)throw Error();
- const data=await rpc('status',{token:token()});if(g!==generation)return;
- counts=data.counts;ticket=data.mine;online=true;if(ticket)selected=null;
- $('#status').textContent='잔여 자리는 15초마다 갱신됩니다. 예약 확인과 취소는 같은 브라우저에서 가능해요.'
- }catch{if(g!==generation)return;online=false;$('#status').textContent=ready?'연결을 확인하고 잠시 후 다시 시도해 주세요.':'예약 접수 준비 중입니다. 아직 예약을 받지 않습니다.'}
- draw()
+ const session=await post('/auth/v1/token?grant_type=password',{email:$('email').value.trim(),password:$('pw').value})
+ if(v!==epoch)return
+ const list=await rpc({op:'list'},session.access_token)
+ if(v!==epoch)return
+ render(list);token=session.access_token;$('login').reset();$('login').hidden=true;$('desk').hidden=false;$('switch').textContent='로그아웃'
+ }catch{if(v===epoch){$('pw').value='';$('loginError').textContent='로그인 정보와 관리자 권한을 확인해 주세요.'}}
+ finally{if(v===epoch)$('signin').disabled=false}
 }
-function popup(title,info,label,html='',fn){
- $('#title').textContent=title;$('#info').textContent=info;$('#fields').innerHTML=html;$('#msg').textContent='';
- $('#action').hidden=!label;$('#action').textContent=label||'';
- $('#form').onsubmit=async e=>{
- e.preventDefault();if(!fn||busy)return;busy=true;$('#action').disabled=$('#close').disabled=true;
- try{await fn()}catch{$('#msg').textContent='처리 결과를 확인하지 못했어요. 닫고 내 예약을 확인해 주세요.';await refresh()}
- finally{busy=false;$('#action').disabled=$('#close').disabled=false}
- };
- if(!modal.open)modal.showModal();$('#fields input')?.focus()
-}
-modal.oncancel=e=>{if(busy)e.preventDefault()};
-$('#close').onclick=()=>modal.close();
-modal.onclose=()=>{$('#fields').replaceChildren();$('#form').onsubmit=null};
-function cancelBooking(){
- if(!ticket||!online)return;
- const slot=ticket;
- popup('예약을 취소할까요?',range(slot)+' · 1명','취소 확정','',async()=>{
- if(ticket!==slot||!online)return popup('예약 상태 확인','내 예약을 다시 확인해 주세요.');
- await rpc('cancel',{token:token()});await refresh();
- popup('예약 취소 완료','다른 시간대를 선택할 수 있어요.')
- })
-}
-function mine(){
- if(!ticket)return popup('내 예약','이 브라우저에 등록된 예약이 없어요.');
- popup('내 예약',range(ticket)+' · 1명','예약 취소','',cancelBooking)
-}
-$('#cancelBooking').onclick=cancelBooking;
-$('#mine').onclick=mine;
-$('#book').onclick=()=>{
- if(ticket)return mine();
- const tm=selected;
- popup('예약자 정보',range(tm)+' · 1명\n출석 확인을 위해 학번과 이름을 운영진에게 제공합니다. 학번당 한 번만 예약할 수 있어요.','예약 확정',
- '<label>학번<input id="sid" required inputmode="numeric" pattern="[12](0[1-9]|1[0-2])(0[1-9]|[12][0-9]|30)" title="1·2학년, 01~12반, 01~30번의 5자리 학번" placeholder="예: 10101"><small>1·2학년 · 01~12반 · 01~30번 (5자리)</small></label><label>이름<input id="nm" required maxlength="40" pattern="[가-힣]+" title="공백 없이 한글로 입력해 주세요" autocomplete="name" placeholder="예: 홍길동"><small>띄어쓰기 없이 한글로만 입력해 주세요.</small></label>',async()=>{
- const nm=$('#nm').value,sid=$('#sid').value;
- if(!/^[12](0[1-9]|1[0-2])(0[1-9]|[12][0-9]|30)$/.test(sid))return $('#msg').textContent='학번 5자리와 학년, 반, 번호를 확인해 주세요.';
- if(!/^[가-힣]{1,40}$/.test(nm))return $('#msg').textContent='이름은 한글로만 입력해 주세요.';
- const result=await rpc('book',{token:token(),sid,nm,tm});await refresh();
- if(result!=='ok')return popup('예약할 수 없어요','정원이 찼거나 이미 등록된 학번입니다. 운영진에게 문의해 주세요.');
- popup('예약 확인',online&&ticket===tm?range(tm)+' 예약이 완료됐어요.': '내 예약에서 최종 시간을 확인해 주세요.')
- })
-};
-const desk=$('#desk'), roster=$('#roster');
-let adminToken='',epoch=0;
-const homeTitle=document.title;
-function sortedGroup(rows,n){
- return rows.filter(row=>row[0]===n).sort((a,b)=>Number(a[1])-Number(b[1]))
-}
-function renderList(rows){
- const old=new Map([...roster.querySelectorAll('details')].map(d=>[d.dataset.slot,d.open]));
- roster.replaceChildren();let full=0;
-
- const legacy=[...new Set(rows.map(r=>r[0]).filter(n=>!starts.includes(n)))].sort((a,b)=>a-b);
- const current=rows.filter(r=>starts.includes(r[0])).length;
- for(const n of [...starts,...legacy]){
- if(n===legacy[0]){const h=document.createElement('h3');h.textContent='이전 시간표 예약 · '+(rows.length-current)+'명';roster.append(h)}
- const group=sortedGroup(rows,n),d=document.createElement('details');
- d.dataset.slot=String(n);d.open=old.get(String(n))??(group.length>0);
- if(starts.includes(n)&&group.length>=capacity)full++;
- d.innerHTML='<summary class="'+(group.length?'':'empty')+'">'+range(n)+'<small>'+(group.length?group.length+' / '+capacity+'명':'예약 없음')+'</small></summary>'+(group.length?'<table><thead><tr><th>학년</th><th>학번</th><th>이름</th></tr></thead><tbody></tbody></table>':'<p>예약한 학생이 없습니다.</p>');
- for(const [,id,name] of group){const tr=d.querySelector('tbody').insertRow();for(const v of [String(id)[0]+'학년',id,name])tr.insertCell().textContent=v}
- roster.append(d)
- }
- $('#total').textContent=rows.length+'명';$('#left').textContent=(starts.length*capacity-current)+'자리';$('#full').textContent=full+'회';
- $('#stamp').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 기준';
-
-}
-$('#reload').onclick=async()=>{
- const token=adminToken;$('#reload').disabled=true;
- try{const rows=await rpc('list',{},token);if(token===adminToken)renderList(rows)}
- catch{if(token===adminToken)$('#stamp').textContent='새로고침 실패 · 다시 로그인해 주세요.'}
- finally{$('#reload').disabled=false}
-};
 function route(){
- epoch++;const token=adminToken;adminToken='';roster.replaceChildren();
- if(token)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token}}).catch(()=>{});
- const admin=location.hash==='#admin';
- $('main').hidden=admin;desk.hidden=!admin;$('#dashboard').hidden=true;$('#login').hidden=false;
- $('#login').reset();$('#loginError').textContent='';$('#enter').disabled=false;$('#exitDesk').textContent='예약 화면으로';
- document.title=admin?'관리자 로그인 · ENTROPY':homeTitle;window.scrollTo(0,0);
- if(admin)$('#email').focus()
+ epoch++;const prev=token;token='';loading=false
+ if(prev)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+prev},keepalive:true}).catch(()=>{})
+ const admin=location.hash==='#admin'
+ $('rows').replaceChildren();$('count').textContent='';$('stamp').textContent=''
+ $('gate').hidden=admin;$('desk').hidden=true;$('login').hidden=!admin
+ $('login').reset();$('signin').disabled=false;$('reload').disabled=false;$('loginError').textContent=''
+ $('switch').textContent=admin?'입장 화면으로':'관리자'
+ document.title=admin?'ENTROPY · 관리자':'ENTROPY · 부스 입장'
+ resetEntry()
 }
-$('#admin').onclick=()=>location.hash='admin';
-$('#exitDesk').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route();refresh()};
-window.addEventListener('hashchange',route);
-window.addEventListener('pagehide',()=>{if(!desk.hidden)route()});
-$('#login').onsubmit=async e=>{
- e.preventDefault();const v=epoch;$('#enter').disabled=true;$('#loginError').textContent='';
- try{
- const session=await post('/auth/v1/token?grant_type=password',{email:$('#email').value.trim(),password:$('#pw').value});
- if(v!==epoch)return;
- const rows=await rpc('list',{},session.access_token);if(v!==epoch)return;
- renderList(rows);adminToken=session.access_token;$('#login').reset();$('#login').hidden=true;$('#dashboard').hidden=false;
- $('#exitDesk').textContent='로그아웃';document.title='예약 관리 · ENTROPY';$('#deskTitle').focus({preventScroll:true});window.scrollTo(0,0)
- }catch{if(v===epoch){$('#pw').value='';$('#loginError').textContent='로그인 정보와 관리자 권한을 확인해 주세요.'}}
- finally{if(v===epoch)$('#enter').disabled=false}
-};
-route();
-draw();refresh();if(ready)setInterval(()=>{if(!document.hidden&&!busy)refresh()},15000);
-</script></html>
+$('switch').onclick=()=>{
+ if(location.hash==='#admin'){history.replaceState(null,'',location.pathname+location.search);route()}
+ else location.hash='admin'
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('pagehide',route)
+route();setInterval(refresh,10000)
+</script></body></html>
