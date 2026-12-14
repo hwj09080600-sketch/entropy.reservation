@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENTROPY · 과학 동아리 체험 예약</title>
+<style>
+*{box-sizing:border-box}body{background:#070c17;color:#f3f7ff;margin:0;font:15px Arial,"Malgun Gothic",sans-serif;word-break:keep-all;--cyan:#61f1ed;--edge:#263348}main{width:min(960px,91%);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;border-bottom:1px solid var(--edge);letter-spacing:2px}header b{display:flex;align-items:center;gap:10px}button{background:#101a2b;border:1px solid var(--edge);color:inherit;font:inherit;font-weight:bold;border-radius:12px;padding:12px 16px;cursor:pointer}button:hover:enabled,button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#0e303d}button:disabled{cursor:default;opacity:.48}small,p,footer{color:#aabbd2;line-height:1.6}section{position:relative;isolation:isolate;padding:50px 0 38px}canvas{position:absolute;right:0;top:0;width:56%;height:100%;z-index:-1;background:radial-gradient(ellipse,#10385a77,transparent 70%)}em{color:var(--cyan);font: bold 12px monospace;letter-spacing:2px}h1{font-size:clamp(44px,9vw,90px);letter-spacing:-.055em;margin:10px 0 4px}section p{font-size:18px;margin:0;color:white}h2{font-size:22px;margin:0}nav{justify-content:start;margin:20px 0 16px}nav button{border-radius:40px;padding:8px 19px;font-size:14px}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#grid button{text-align:left;font-size:21px;padding:20px;position:relative}#grid button:after{content:"";position:absolute;right:16px;top:23px;border:1px solid #43536b;border-radius:50%;width:12px;height:12px}#grid button[aria-pressed=true]:after{background:var(--cyan);box-shadow:inset 0 0 0 3px #103040}span{display:block;font-size:13px;margin-top:11px;color:var(--cyan)}.low{color:#ffca7e}.full{color:#aabbd2}aside{margin:22px 0;padding:18px;background:#121e31;border-radius:15px}button.primary{background:var(--cyan);color:#071628;padding:15px 26px}aside small{display:block;margin-bottom:4px}footer{font-size:12px;padding-bottom:25px}dialog{background:#101b2e;color:white;border:1px solid #334661;border-radius:20px;width:min(400px,92%);padding:26px}dialog::backdrop{background:#020711ce}dialog p{white-space:pre-line}dialog button{flex:1}button:focus-visible{outline:3px solid white}
+@media(max-width:670px){header{height:64px;font-size:13px}header button{font-size:12px;padding:10px}#grid{grid-template-columns:repeat(2,1fr);gap:9px}#grid button{padding:15px;font-size:19px}#grid button:after{top:18px}section{padding:38px 0}section p{font-size:14px}canvas{width:46%;right:-4%;mask-image:linear-gradient(90deg,transparent,#000 55%)}h2{font-size:18px}aside{position:sticky;bottom:8px;box-shadow:0 0 25px #0008;padding:12px;font-size:13px}button.primary{padding:14px}footer{display:block}}
+</style>
+<main>
+<header><b><svg width="30" height="30" viewBox="-16 -16 32 32" stroke="#61f1ed" fill="none"><ellipse id="orbit" rx="15" ry="6"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(120)"/><circle r="2" fill="#61f1ed"/></svg>ENTROPY</b><button id="mine">내 예약 확인</button></header>
+<section><canvas aria-hidden="true"></canvas><em>SCIENCE CLUB / DEMO</em><h1>ENTROPY</h1><p>과학 동아리 부스 체험 예약</p></section>
+<div class="row"><h2>체험 시간 선택</h2><small>15분 체험 · 회차당 6명</small></div>
+<nav aria-label="운영 시간"><button>오전</button><button>오후</button></nav>
+<div id="grid"></div>
+<aside class="row"><div aria-live="polite"><small>선택한 시간 · 1인</small><b id="chosen"></b></div><button class="primary" id="book">예약하기 →</button></aside>
+<footer>데모 화면입니다. 실제 예약은 접수되지 않으며 새로고침하면 초기화됩니다.</footer>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><p></p><div class="row"><button id="close">닫기</button><button id="action" class="primary"></button></div></dialog>
+<script>
+const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], modal=$('dialog');
+const seats=[[0,1,4,3,6,2,0,5],[6,5,2,1,4,6,3,2]];
+let period=0, selected=null, ticket=null;
+function time(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+const range=n=>time(n)+' – '+time(n+15);
+function draw(){
+ tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===period);b.onclick=()=>{period=i;selected=null;draw()}});
+ $('#grid').replaceChildren();
+ seats[period].forEach((count,i)=>{
+ const n=(period?13:9)*60+i*15,left=count-Number(ticket===n),b=document.createElement('button');
+ b.innerHTML=time(n)+'<span class="'+(left===0?'full':left===1?'low':'')+'">'+(ticket===n?'내 예약':left===0?'예약 마감':left===1?'마감 임박 · 1자리':left+'자리 남음')+'</span>';
+ b.disabled=!left||ticket===n;b.setAttribute('aria-pressed',selected===n);
+ b.onclick=()=>{selected=selected===n?null:n;draw();$('#grid').children[i].focus({preventScroll:true})};$('#grid').append(b)
+ });
+ $('#chosen').textContent=selected?range(selected):'시간을 선택해 주세요';
+ $('#book').disabled=!selected;
+}
+function popup(title,body,label,fn){
+ $('#title').textContent=title;$('dialog p').textContent=body;
+ $('#action').hidden=!label;$('#action').textContent=label||'';$('#action').onclick=()=>{modal.close();fn()};modal.showModal()
+}
+$('#close').onclick=()=>modal.close();
+function showTicket(){if(!ticket)return popup('내 예약','아직 예약한 시간이 없어요.');
+ popup('내 예약 · 데모',range(ticket)+'  /  1명\n예약번호 ENT-'+ticket+'\n실제 부스에는 접수되지 않습니다.','예약 취소',()=>{ticket=null;draw();popup('취소 완료','데모 예약이 취소됐어요.')})}
+$('#mine').onclick=showTicket;
+$('#book').onclick=()=>ticket?showTicket():popup('예약 확인',range(selected)+'  /  1명\n이 화면에서만 유효한 데모 예약입니다.','예약 확정',()=>{ticket=selected;selected=null;draw();showTicket()});
+draw();
+const c=$('canvas'),ctx=c.getContext('2d');c.width=1000;c.height=500;
+function art(t){
+ ctx.clearRect(0,0,1000,500);
+ for(let i=0;i<4200;i++){
+ const u=i*2.39996+t*.00009,v=i*.148, r=242+86*Math.cos(v+3*u),x=r*Math.cos(u),y=r*Math.sin(u),z=86*Math.sin(v+3*u);
+ ctx.fillStyle='hsla('+(182+47*i/4200)+',98%,70%,'+(.55+y/850)+')';
+ ctx.beginPath();ctx.arc(551+x*.95+y*.18,250+y*.44-x*.3+z,1.7+y/300,0,7);ctx.fill()
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(art)
+}art(0)
+</script></html>
