@@ -26,7 +26,7 @@ nav button[aria-pressed=true]{color:#132b50;background:white;box-shadow:0 2px 6p
 span{display:block;font-size:13px;font-weight:500;color:#506987;margin-top:6px}
 .low{color:#a34715}
 #grid button:disabled{background:#f6f7f9;border-color:transparent;color:#798597}
-.full{color:#697587}
+#grid button.sold:disabled{background:#e4e7eb;border-color:#d9dde3;color:#56616f;cursor:not-allowed;opacity:1}.sold .full{color:#515c6a}
 #grid button[aria-pressed=true],.primary{background:#10294f;border-color:#10294f;color:white}
 #grid button[aria-pressed=true] span{color:white}
 @media(hover:hover){button:enabled:hover{background:#dfe8f4}#grid button[aria-pressed=false]:enabled:hover{background:#f4f8ff;border-color:#819abb}.primary:enabled:hover{background:#254777}}
@@ -135,7 +135,7 @@ aside:has(#cancelBooking:not([hidden])){flex-wrap:wrap}
 const URL_BASE='https://apwezqpwuicitadpxbwr.supabase.co', KEY='sb_publishable_2L9rErfW0tU0e3uwYwy7Gg_4nhZ3TyE';
 const $=s=>document.querySelector(s), modal=$('dialog');
 
-const starts=[570,600,630,660,690,810,840,870],ready=URL_BASE.startsWith('https://')&&KEY.startsWith('sb_publishable_');
+const capacity=16, starts=[570,600,630,660,690,810,840,870],ready=URL_BASE.startsWith('https://')&&KEY.startsWith('sb_publishable_');
 let selected=null, ticket=null, counts={}, online=false, generation=0, busy=false;
 const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 const range=n=>time(n)+' – '+time(n+15);
@@ -143,9 +143,10 @@ function draw(){
  const focus=[...$('#grid').children].indexOf(document.activeElement);
  $('#grid').replaceChildren();
  for(let i=0;i<starts.length;i++){
- const n=starts[i],left=6-(counts[n]||0),b=document.createElement('button');
+ const n=starts[i],left=Math.max(0,capacity-(counts[n]||0)),b=document.createElement('button');
  if(!left&&selected===n)selected=null;
- b.innerHTML=time(n)+'<span class="'+(!left?'full':left===1?'low':'')+'">'+(!online?'접수 대기':ticket===n?'내 예약':!left?'예약 마감':left+'자리 남음')+'</span>';
+ b.innerHTML=time(n)+'<span class="'+(!left?'full':left===1?'low':'')+'">'+(!online?'접수 대기':!left?'대기 마감':ticket===n?'내 예약':left+'자리 남음')+'</span>';
+ b.className=online&&!left?"sold":"";
  b.disabled=!online||!left||!!ticket;b.setAttribute('aria-pressed',selected===n);
  b.onclick=()=>{selected=selected===n?null:n;draw()};$('#grid').append(b)
  }
@@ -230,12 +231,12 @@ function renderList(rows){
  if(n===legacy[0]){const h=document.createElement('h3');h.textContent='이전 시간표 예약 · '+(rows.length-current)+'명';roster.append(h)}
  const group=sortedGroup(rows,n),d=document.createElement('details');
  d.dataset.slot=String(n);d.open=old.get(String(n))??(group.length>0);
- if(starts.includes(n)&&group.length===6)full++;
- d.innerHTML='<summary class="'+(group.length?'':'empty')+'">'+range(n)+'<small>'+(group.length?group.length+' / 6명':'예약 없음')+'</small></summary>'+(group.length?'<table><thead><tr><th>학년</th><th>학번</th><th>이름</th></tr></thead><tbody></tbody></table>':'<p>예약한 학생이 없습니다.</p>');
+ if(starts.includes(n)&&group.length>=capacity)full++;
+ d.innerHTML='<summary class="'+(group.length?'':'empty')+'">'+range(n)+'<small>'+(group.length?group.length+' / '+capacity+'명':'예약 없음')+'</small></summary>'+(group.length?'<table><thead><tr><th>학년</th><th>학번</th><th>이름</th></tr></thead><tbody></tbody></table>':'<p>예약한 학생이 없습니다.</p>');
  for(const [,id,name] of group){const tr=d.querySelector('tbody').insertRow();for(const v of [String(id)[0]+'학년',id,name])tr.insertCell().textContent=v}
  roster.append(d)
  }
- $('#total').textContent=rows.length+'명';$('#left').textContent=(starts.length*6-current)+'자리';$('#full').textContent=full+'회';
+ $('#total').textContent=rows.length+'명';$('#left').textContent=(starts.length*capacity-current)+'자리';$('#full').textContent=full+'회';
  $('#stamp').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 기준';
 
 }
