@@ -78,7 +78,7 @@ label{display:block;margin:14px 0;font-weight:600}input{display:block;width:100%
 <dialog aria-labelledby="title"><form id="form"><h2 id="title"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="msg"></p><div class="row"><button id="close" type="button">닫기</button><button id="action" class="primary" type="submit"></button></div></form></dialog>
 <script>
 // Supabase 연결 설정 (공개 키만 사용)
-const URL_BASE='', KEY='';
+const URL_BASE='https://apwezqpwuicitadpxbwr.supabase.co', KEY='sb_publishable_2L9rErfW0tU0e3uwYwy7Gg_4nhZ3TyE';
 const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], modal=$('dialog');
 
 const starts=[540,780],ready=URL_BASE.startsWith('https://')&&KEY.startsWith('sb_publishable_');
