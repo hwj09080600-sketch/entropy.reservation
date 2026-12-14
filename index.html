@@ -104,7 +104,7 @@ async function post(path,data,jwt){
 const rpc=(data,jwt)=>post('/rest/v1/rpc/entropy_entry',data,jwt)
 
 $('wave').innerHTML=$('art').innerHTML
-const starts=[570,600,630,660,690,810,840,870],cap=24
+const starts=[540,610,680,810],cap=24
 const hour=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 let full=false,sending=false,revision=0,slot=null,counts=null
 const buttons=starts.map(n=>{
