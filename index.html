@@ -55,7 +55,7 @@ th,td{padding:14px 10px;border-bottom:1px solid #e7ecf3;overflow-wrap:anywhere}t
 <p class="note">중복 입장 확인을 위해 학번과 이름을 저장합니다.</p></form>
 </div><div id="result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <form id="login" hidden><h1>관리자 로그인</h1><label>이메일<input id="email" type="email" autocomplete="username" required></label><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><p id="loginError" role="alert"></p><button class="primary" id="signin">로그인</button></form>
-<div id="desk" hidden><div class="bar"><h1>입장 명단 <span id="count"></span></h1></div><div id="actions"><button id="remove" disabled>선택 삭제</button><small>삭제한 학번은 재입장할 수 있습니다.</small><button id="reload">새로고침</button></div><p id="notice" role="status"></p><p id="stamp" role="status"></p>
+<div id="desk" hidden><div class="bar"><h1>입장 명단 <span id="count"></span></h1></div><div id="actions"><button id="remove" hidden disabled>선택 삭제</button><small id="removeHint" hidden>삭제한 학번은 재입장할 수 있습니다.</small><button id="reload">새로고침</button></div><p id="notice" role="status"></p><p id="stamp" role="status"></p>
 <table><thead><tr><th>선택</th><th>순번</th><th>학번</th><th>이름</th><th>입장 시각</th></tr></thead><tbody id="rows"></tbody></table></div>
 </main><script>
 const URL_BASE='https://apwezqpwuicitadpxbwr.supabase.co', KEY='sb_publishable_2L9rErfW0tU0e3uwYwy7Gg_4nhZ3TyE';
@@ -99,6 +99,7 @@ let deleting=false
 const selected=()=>[...$('rows').querySelectorAll('input:checked')].map(c=>c.value)
 function updateSelection(){
  const n=selected().length
+ $('remove').hidden=$('removeHint').hidden=n===0
  $('remove').textContent=n?'선택 삭제 ('+n+'명)':'선택 삭제'
  $('remove').disabled=!n||deleting||loading
 }
