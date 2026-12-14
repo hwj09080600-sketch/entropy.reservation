@@ -204,8 +204,8 @@ $('remove').onclick=async()=>{
  if(!confirm('선택한 '+ids.length+'명의 입장 기록을 삭제할까요?\n삭제하면 복구할 수 없고 해당 학번은 재입장할 수 있습니다.'))return
  deleting=true;updateSelection();$('reload').disabled=true
  try{
- const n=await post('/rest/v1/rpc/entropy_delete',{selected_ids:ids},token)
- if(v===epoch)$('notice').textContent=n+'명 삭제 완료'
+ await post('/rest/v1/rpc/entropy_delete',{selected_ids:ids},token)
+ if(v===epoch)$('notice').textContent=''
  }catch{if(v===epoch)$('notice').textContent='삭제 결과를 확인하지 못했어요. 명단을 확인해 주세요.'}
  finally{if(v===epoch){deleting=false;await refresh()}}
 }
