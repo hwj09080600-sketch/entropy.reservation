@@ -209,11 +209,45 @@ $('remove').onclick=async()=>{
  }catch{if(v===epoch)$('notice').textContent='삭제 결과를 확인하지 못했어요. 명단을 확인해 주세요.'}
  finally{if(v===epoch){deleting=false;await refresh()}}
 }
+const authKey='entropy.admin.v1'
+let sessionData=null
+function remember(data){
+ sessionData={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:data.expires_at||Math.floor(Date.now()/1000)+(data.expires_in||3600)}
+ token=sessionData.access_token
+ try{sessionStorage.setItem(authKey,JSON.stringify(sessionData))}catch{}
+}
+function forget(){
+ sessionData=null;token=''
+ try{sessionStorage.removeItem(authKey)}catch{}
+}
+function readSession(){
+ try{return JSON.parse(sessionStorage.getItem(authKey))}catch{return null}
+}
+async function adminList(v){
+ if(sessionData&&sessionData.expires_at*1000<Date.now()+60000){
+ const renewed=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:sessionData.refresh_token})
+ if(v!==epoch)return
+ remember(renewed)
+ }
+ return rpc({op:'list'},token)
+}
+function openDesk(list){
+ render(list);$('login').reset();$('login').hidden=true;$('desk').hidden=false;$('switch').textContent='로그아웃'
+}
+function sessionError(err){
+ $('rows').replaceChildren();$('count').textContent='';$('notice').textContent=''
+ if(['400','401','403'].includes(err.message)){
+ forget();$('desk').hidden=true;$('login').hidden=false;$('switch').textContent='입장 화면으로'
+ $('loginError').textContent='로그인이 만료되었거나 권한이 없습니다. 다시 로그인해 주세요.'
+ }else{
+ $('stamp').textContent='연결을 확인하고 있습니다. 잠시 후 다시 시도합니다.'
+ }
+}
 async function refresh(){
  if(!token||loading||deleting||document.hidden)return
  const v=epoch;loading=true;updateSelection();$('reload').disabled=true
- try{const list=await rpc({op:'list'},token);if(v===epoch)render(list)}
- catch{if(v===epoch){$('rows').replaceChildren();$('count').textContent='';$('stamp').textContent='명단을 불러오지 못했습니다. 다시 로그인해 주세요.'}}
+ try{const list=await adminList(v);if(v===epoch)render(list)}
+ catch(err){if(v===epoch)sessionError(err)}
  finally{if(v===epoch){loading=false;updateSelection();$('reload').disabled=false}}
 }
 $('reload').onclick=refresh
@@ -225,14 +259,16 @@ $('login').onsubmit=async e=>{
  if(v!==epoch)return
  const list=await rpc({op:'list'},session.access_token)
  if(v!==epoch)return
- render(list);token=session.access_token;$('login').reset();$('login').hidden=true;$('desk').hidden=false;$('switch').textContent='로그아웃'
+ remember(session);openDesk(list)
  }catch{if(v===epoch){$('pw').value='';$('loginError').textContent='로그인 정보와 관리자 권한을 확인해 주세요.'}}
  finally{if(v===epoch)$('signin').disabled=false}
 }
 function route(){
- deleting=false;$('notice').textContent='';epoch++;const prev=token;token='';loading=false
- if(prev)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+prev},keepalive:true}).catch(()=>{})
+ deleting=false;$('notice').textContent='';epoch++;const prev=token;loading=false
  const admin=location.hash==='#admin'
+ const saved=admin?readSession():null
+ if(!admin)forget()
+ if(prev&&!admin)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+prev},keepalive:true}).catch(()=>{})
  $('rows').replaceChildren();$('count').textContent='';$('stamp').textContent=''
  revision++
  const requested=Number(location.hash.slice(7))
@@ -243,6 +279,10 @@ function route(){
  $('login').reset();$('signin').disabled=false;$('reload').disabled=false;$('loginError').textContent=''
  $('switch').textContent=admin?'입장 화면으로':'관리자'
  document.title=admin?'ENTROPY · 관리자':'ENTROPY · 부스 입장'
+ if(admin&&saved?.access_token&&saved.refresh_token){
+ remember(saved);$('login').hidden=true;$('desk').hidden=false;$('switch').textContent='로그아웃'
+ $('stamp').textContent='입장 명단을 불러오는 중…';updateSelection();refresh()
+ }
  resetEntry();paint();checkCapacity();window.scrollTo(0,0)
 }
 $('back').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()}
@@ -251,7 +291,7 @@ $('switch').onclick=()=>{
  else location.hash='admin'
 }
 window.addEventListener('hashchange',route)
-window.addEventListener('pagehide',route)
+window.addEventListener('pagehide',()=>{epoch++;$('rows').replaceChildren();$('desk').hidden=true;$('login').reset()})
 window.addEventListener('pageshow',e=>{if(e.persisted)route()})
-route();setInterval(refresh,10000);setInterval(checkCapacity,10000);document.addEventListener("visibilitychange",checkCapacity)
+route();setInterval(refresh,10000);setInterval(checkCapacity,10000);document.addEventListener("visibilitychange",()=>{checkCapacity();if(!document.hidden)refresh()})
 </script></body></html>
