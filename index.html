@@ -46,10 +46,41 @@ th,td{padding:14px 10px;border-bottom:1px solid #e7ecf3;overflow-wrap:anywhere}t
 #capacity{font-size:15px;font-weight:650;text-align:center;margin:0 0 14px;color:#173765}
 #submit:disabled{background:#dfe4ea;color:#525e6b;opacity:1;cursor:default}
 #result[data-kind=full]{background:#ad2833}
+
+main{margin:clamp(14px,4vh,48px) auto 40px}
+#hero{overflow:hidden;position:relative;padding:38px 5%;border-radius:24px;background:linear-gradient(115deg,#e9effa,#dde8fa)}
+#hero small{color:#4b648e}#hero h1{font-size:clamp(30px,5vw,46px);margin:10px 0}
+#hero p{margin:0;color:#30496c}
+#hero svg{position:absolute;right:2%;top:0;height:100%;width:34%}
+#times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+#times button{background:white;border:1px solid #dce4ef;padding:23px 12px;border-radius:18px;font-variant-numeric:tabular-nums}
+#times button:enabled:hover{border-color:#153665;box-shadow:0 4px 14px #132e5310}
+#times strong{display:block;font-size:26px}
+#times span{display:block;color:#4b6383;margin-top:6px;font-weight:500}
+#times button:disabled{opacity:1;cursor:default;background:#e3e6ec;color:#646c79}
+#times button:disabled span{color:#5e6674}
+#times button.sold{cursor:not-allowed;background:#dfe2e7}
+#times i{display:block;height:4px;border-radius:4px;background:#e9eef6;margin:16px auto 0;width:68%;overflow:hidden}
+#times b{background:#2c507f;display:block;height:100%}
+#times .sold b{background:#969da8}
+#back{margin-bottom:16px}#slotLabel{display:block;font-size:28px;color:#c1dbff;font-weight:650;margin:8px 0}
+#rows details{overflow:hidden;border:1px solid #dbe3ed;border-radius:14px;margin:12px 0}
+#rows summary{cursor:pointer;padding:16px;background:#f5f8fc;font-weight:700;list-style:none}
+#rows summary::-webkit-details-marker{display:none}
+#rows summary:before{content:'＋';padding-right:9px}
+#rows details[open] summary:before{content:'−'}
+#rows details[open] summary{background:#142f5a;color:white}
+#rows summary span{float:right;font-size:14px}
+#rows details p{padding:0 14px}
+#actions{position:sticky;top:0;background:white;padding:8px 0;z-index:2}
+@media(max-width:710px){#times{grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#times button{padding:14px 6px}#times strong{font-size:22px}#times i{margin-top:10px}#hero{padding:24px 18px}#hero svg{right:-10%;opacity:.35}#hero p{font-size:13px;position:relative}#rows summary{padding:14px 10px}#slotLabel{font-size:22px}}
 </style></head>
 <body><header><div class="brand"><svg width="29" height="29" viewBox="-16 -16 32 32" stroke="currentColor" fill="none" aria-hidden="true"><ellipse id="orbit" rx="15" ry="6"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(120)"/><circle r="2" fill="currentColor"/></svg>ENTROPY</div><button id="switch">관리자</button></header>
 <main>
-<div id="gate"><div class="intro"><small>SCIENCE CLUB</small><h1>부스 입장</h1><p>한 사람당 한 번만 입장할 수 있어요.</p>
+<div id="schedule"><div id="hero"><small>ENTROPY SCIENCE CLUB</small><h1>입장 시간 선택</h1><p>회차당 24명 · 전체 회차 중 한 번만 입장할 수 있어요.</p><svg id="wave" viewBox="-160 -160 320 320" fill="none" stroke="#284c7c" stroke-width=".75" aria-hidden="true"></svg></div>
+<div id="times"></div><p class="note" role="status" id="availability">입장 인원을 확인하고 있어요.</p></div>
+<button hidden id="back">← 시간표로 돌아가기</button>
+<div id="gate" hidden><div class="intro"><small>SCIENCE CLUB</small><h1>부스 입장</h1><span id="slotLabel"></span><p>한 사람당 한 번만 입장할 수 있어요.</p>
 <svg id="art" viewBox="-160 -160 320 320" fill="none" stroke="#a3ccff" stroke-width=".65" aria-hidden="true"></svg></div>
 <form id="entry" autocomplete="off">
 <label>학번<input id="sid" inputmode="numeric" pattern="[12](0[1-9]|1[0-2])(0[1-9]|[12][0-9]|30)" title="1·2학년, 01~12반, 01~30번의 학번 5자리" placeholder="학번 5자리" required></label>
@@ -59,7 +90,7 @@ th,td{padding:14px 10px;border-bottom:1px solid #e7ecf3;overflow-wrap:anywhere}t
 </div><div id="result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <form id="login" hidden><h1>관리자 로그인</h1><label>이메일<input id="email" type="email" autocomplete="username" required></label><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><p id="loginError" role="alert"></p><button class="primary" id="signin">로그인</button></form>
 <div id="desk" hidden><div class="bar"><h1>입장 명단 <span id="count"></span></h1></div><div id="actions"><button id="remove" hidden disabled>선택 삭제</button><small id="removeHint" hidden>삭제한 학번은 재입장할 수 있습니다.</small><button id="reload">새로고침</button></div><p id="notice" role="status"></p><p id="stamp" role="status"></p>
-<table><thead><tr><th>선택</th><th>순번</th><th>학번</th><th>이름</th><th>입장 시각</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="rows"></div></div>
 </main><script>
 const URL_BASE='https://apwezqpwuicitadpxbwr.supabase.co', KEY='sb_publishable_2L9rErfW0tU0e3uwYwy7Gg_4nhZ3TyE';
 const $=s=>document.getElementById(s)
@@ -71,22 +102,41 @@ async function post(path,data,jwt){
  return r.json()
 }
 const rpc=(data,jwt)=>post('/rest/v1/rpc/entropy_entry',data,jwt)
-let full=false,sending=false,revision=0
-function displayCount(n){
- full=n>=24
- $('capacity').textContent='입장 '+n+' / 24명 · '+(full?'정원 마감':(24-n)+'자리 남음')
- if(!sending){
- $('submit').disabled=full
- $('submit').textContent=full?'정원 마감':'입장 등록'
- }
+
+$('wave').innerHTML=$('art').innerHTML
+const starts=[570,600,630,660,690,810,840,870],cap=24
+const hour=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+let full=false,sending=false,revision=0,slot=null,counts=null
+const buttons=starts.map(n=>{
+ const b=document.createElement('button')
+ b.innerHTML='<strong>'+hour(n)+'</strong><span></span><i aria-hidden="true"><b></b></i>'
+ b.onclick=()=>{if(!b.disabled)location.hash='entry-'+n}
+ $('times').append(b);return b
+})
+function paint(){
+ buttons.forEach((b,i)=>{
+ const n=Number(counts?.[starts[i]]||0),sold=n>=cap
+ b.disabled=!counts||sold||sending;b.className=sold?'sold':''
+ b.querySelector('span').textContent=!counts?'확인 중':sold?'마감':(cap-n)+'자리 남음'
+ b.querySelector('b').style.width=Math.min(100,n/cap*100)+'%'
+ })
+ const n=Number(counts?.[slot]||0)
+ full=n>=cap
+ $('capacity').textContent=counts?'입장 '+n+' / 24명 · '+(full?'마감':(cap-n)+'자리 남음'):'인원 확인 중'
+ $('submit').disabled=sending||!counts||full||!slot
+ $('submit').textContent=sending?'확인 중…':full?'마감':'입장 등록'
+ $('sid').disabled=$('nm').disabled=full||!counts
 }
 async function checkCapacity(){
- if(document.hidden||$('gate').hidden||sending)return
+ if(document.hidden||location.hash==='#admin'||sending)return
  const id=++revision
  try{
- const n=await rpc({op:'count'})
- if(id===revision&&Number.isInteger(n))displayCount(n)
- }catch{if(id===revision)$('capacity').textContent='정원 24명 · 인원 확인 중'}
+ const data=await rpc({op:'slots'})
+ if(id!==revision)return
+ if(!data||typeof data!=='object'||Array.isArray(data))throw Error()
+ counts=data;$('availability').textContent='남은 자리는 10초마다 갱신됩니다.'
+ }catch{if(id!==revision)return;counts=null;$('availability').textContent='시간표를 불러오지 못했어요. 잠시 후 다시 시도합니다.'}
+ paint()
 }
 let timer
 function dismiss(){
@@ -108,12 +158,13 @@ $('entry').onsubmit=async e=>{
  const v=epoch
  $('sid').readOnly=$('nm').readOnly=$('submit').disabled=true;$('submit').textContent='확인 중…'
  try{
- const result=await rpc({op:'enter',clicked:new Date().toISOString(),sid:$('sid').value,nm:$('nm').value})
- if(result==='full')displayCount(24)
+ const tm=slot;const reply=await rpc({op:'enter',tm,clicked:new Date().toISOString(),sid:$('sid').value,nm:$('nm').value})
+ const result=reply?.status||reply
+ if(result==='full'||result==='ok')counts={...counts,[tm]:result==='full'?cap:reply.count}
  if(v===epoch)show(['ok','duplicate','full'].includes(result)?result:'error')
  }catch{if(v===epoch)show('error')}
  finally{
- $('sid').readOnly=$('nm').readOnly=sending=false;$('submit').disabled=full;$('submit').textContent=full?'정원 마감':'입장 등록';checkCapacity()
+ $('sid').readOnly=$('nm').readOnly=sending=false;paint();checkCapacity()
  if(v===epoch)$('sid').focus({preventScroll:true})
  }
 }
@@ -127,17 +178,25 @@ function updateSelection(){
 }
 $('rows').onchange=()=>{$('notice').textContent='';updateSelection()}
 function render(list){
- const keep=new Set(selected())
+ const keep=new Set(selected()),open=new Map([...$('rows').children].map(d=>[d.dataset.key,d.open]))
  $('rows').replaceChildren()
- list.forEach(([sid,name,id,clock],i)=>{
- const tr=$('rows').insertRow(),box=document.createElement('input')
+ const legacy=list.filter(r=>!starts.includes(r[4]))
+ for(const n of [...starts,...(legacy.length?[null]:[])]){
+ const group=n===null?legacy:list.filter(r=>r[4]===n)
+ const d=document.createElement('details')
+ d.dataset.key=String(n);d.open=open.get(String(n))??(group.length>0)
+ d.innerHTML='<summary>'+(n===null?'이전 입장 기록':hour(n))+'<span>'+group.length+(n===null?'명':' / 24명'+(group.length>=cap?' · 마감':''))+'</span></summary>'+(group.length?'<table><thead><tr><th>선택</th><th>순번</th><th>학번</th><th>이름</th><th>입장 시각</th></tr></thead><tbody></tbody></table>':'<p>입장 기록이 없습니다.</p>')
+ group.forEach(([sid,name,id,clock],i)=>{
+ const tr=d.querySelector('tbody').insertRow(),box=document.createElement('input')
  box.type='checkbox';box.value=id;box.disabled=!id;box.checked=!!id&&keep.has(id)
  box.setAttribute('aria-label',sid+' '+name+' 선택');tr.insertCell().append(box)
  for(const value of [i+1,sid,name,clock||'—'])tr.insertCell().textContent=value
  })
+ $('rows').append(d)
+ }
  updateSelection()
- $('count').textContent=list.length+' / 24명'
- $('stamp').textContent=list.length?'입장 순서 · 한국 시간'+(list.some(r=>!r[3])?' · — 기존 기록은 시각 정보 없음':''):'아직 입장한 학생이 없습니다.'
+ $('count').textContent=(list.length-legacy.length)+' / '+(starts.length*cap)+'명'
+ $('stamp').textContent='회차별 입장 순서 · 한국 시간'+(legacy.length?' · 이전 기록 '+legacy.length+'명은 정원 제외':'')
 }
 $('remove').onclick=async()=>{
  const ids=selected(),v=epoch
@@ -175,17 +234,24 @@ function route(){
  if(prev)fetch(URL_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+prev},keepalive:true}).catch(()=>{})
  const admin=location.hash==='#admin'
  $('rows').replaceChildren();$('count').textContent='';$('stamp').textContent=''
- $('gate').hidden=admin;$('desk').hidden=true;$('login').hidden=!admin
+ revision++
+ const requested=Number(location.hash.slice(7))
+ slot=location.hash.startsWith('#entry-')&&starts.includes(requested)?requested:null
+ $('schedule').hidden=admin||!!slot;$('back').hidden=admin||!slot
+ $('slotLabel').textContent=slot?hour(slot):''
+ $('gate').hidden=admin||!slot;$('desk').hidden=true;$('login').hidden=!admin
  $('login').reset();$('signin').disabled=false;$('reload').disabled=false;$('loginError').textContent=''
  $('switch').textContent=admin?'입장 화면으로':'관리자'
  document.title=admin?'ENTROPY · 관리자':'ENTROPY · 부스 입장'
- resetEntry();checkCapacity()
+ resetEntry();paint();checkCapacity();window.scrollTo(0,0)
 }
+$('back').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()}
 $('switch').onclick=()=>{
  if(location.hash==='#admin'){history.replaceState(null,'',location.pathname+location.search);route()}
  else location.hash='admin'
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('pagehide',route)
+window.addEventListener('pageshow',e=>{if(e.persisted)route()})
 route();setInterval(refresh,10000);setInterval(checkCapacity,10000);document.addEventListener("visibilitychange",checkCapacity)
 </script></body></html>
